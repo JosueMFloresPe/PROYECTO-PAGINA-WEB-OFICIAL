@@ -1,0 +1,259 @@
+/* General */
+.gamaalta-page {
+  font-family: 'Georgia', serif;
+  line-height: 1.8;
+  color: #111;
+  background: #fff;
+}
+
+/* HEADER */
+.header-gamaalta {
+  text-align: center;
+  padding: 6rem 2rem;
+}
+.header-contenido {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.header-gamaalta .subtitulos {
+  font-size: 1.2rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+.header-gamaalta .titulo-principal {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+.btn-principal {
+  background: #d4af37;
+  color: #fff;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s;
+  display: inline-block;
+}
+.btn-principal:hover {
+  background: #b8962f;
+}
+
+/* GALERÍA HORIZONTAL */
+.galeria-horizontal {
+  padding: 3rem 2rem;
+}
+.galeria-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.galeria-grid img {
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* CONTENEDOR GENERAL */
+.contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 0 2rem;
+}
+.texto {
+  flex: 1;
+}
+.titulo {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+.imagen {
+  flex: 1;
+}
+.imagen img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Alterno → invierte el orden */
+.bloque-izquierdo.alterno .contenedor {
+  flex-direction: row-reverse;
+}
+
+/* CARACTERÍSTICAS (slider con foquitos) */
+.caracteristicas {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #fafafa;
+}
+.caracteristicas h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #d4af37;
+}
+.caracteristicas-wrapper {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.caracteristicas-slider {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem;
+  scrollbar-width: none;
+}
+.caracteristicas-slider::-webkit-scrollbar {
+  display: none;
+}
+.caracteristica {
+  flex: 0 0 300px;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #eee;
+  padding: 2rem;
+  border-radius: 15px;
+  text-align: center;
+  transition: transform 0.3s, background 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.caracteristica:hover {
+  background: #d4af37;
+  color: #fff;
+  transform: translateY(-5px);
+}
+.caracteristica img.icono {
+  width: 70px;
+  margin-bottom: 1rem;
+}
+
+/* Flechas para características */
+.flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(212,175,55,0.8);
+  border: none;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 50%;
+  z-index: 5;
+}
+.flecha:hover {
+  background: #b8962f;
+}
+.flecha.izquierda {
+  left: -40px;
+}
+.flecha.derecha {
+  right: -40px;
+}
+
+/* CARRUSEL - ¿Qué la hace especial? */
+.especial {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.especial h2 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #d4af37;
+  position: relative;
+  display: inline-block;
+}
+.especial h2::after {
+  content: "";
+  position: absolute;
+  width: 50%;
+  height: 3px;
+  background: #d4af37;
+  bottom: -10px;
+  left: 25%;
+}
+.carrusel {
+  position: relative;
+  overflow: hidden;
+}
+.carrusel-track {
+  display: flex;
+  gap: 2rem;
+  animation: scrollCarrusel 30s linear infinite;
+}
+.carrusel .item {
+  min-width: 300px;
+  flex: 0 0 auto;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.carrusel img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+.carrusel .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+}
+
+/* Flechas del carrusel */
+.carrusel .flecha {
+  top: 50%;
+}
+.carrusel .flecha.izquierda {
+  left: 10px;
+}
+.carrusel .flecha.derecha {
+  right: 10px;
+}
+
+/* Animación infinita suave */
+@keyframes scrollCarrusel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .contenedor {
+    flex-direction: column;
+    text-align: center;
+  }
+  .imagen img {
+    height: auto;
+  }
+  .galeria-grid img {
+    height: 250px;
+  }
+  .carrusel img {
+    height: 250px;
+  }
+  .caracteristica {
+    flex: 0 0 80%;
+  }
+}
